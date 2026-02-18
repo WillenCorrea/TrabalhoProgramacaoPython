@@ -1,0 +1,48 @@
+DROP TABLE IF EXISTS vendas CASCADE;
+DROP TABLE IF EXISTS estoque CASCADE;
+DROP TABLE IF EXISTS carro CASCADE;
+DROP TABLE IF EXISTS funcionario CASCADE;
+DROP TABLE IF EXISTS cliente CASCADE;
+
+CREATE TABLE cliente (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) NOT NULL UNIQUE,
+    email VARCHAR(100),
+    telefone VARCHAR(20)
+);
+
+CREATE TABLE funcionario (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) NOT NULL UNIQUE,
+    email VARCHAR(100),
+    cargo VARCHAR(50) NOT NULL,
+    salario FLOAT NOT NULL
+);
+
+CREATE TABLE carro (
+    id SERIAL PRIMARY KEY,
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(50) NOT NULL,
+    ano INTEGER NOT NULL,
+    preco FLOAT NOT NULL,
+    
+    CONSTRAINT uq_carro_unico UNIQUE (marca, modelo, ano)
+);
+
+CREATE TABLE estoque (
+    id SERIAL PRIMARY KEY,
+    carro_id INTEGER REFERENCES carro(id) ON DELETE CASCADE UNIQUE,
+    quantidade INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE vendas (
+    id SERIAL PRIMARY KEY,
+    data DATE NOT NULL,
+    valor_total FLOAT NOT NULL,
+
+    cliente_id INTEGER REFERENCES cliente(id) ON DELETE SET NULL,
+    funcionario_id INTEGER REFERENCES funcionario(id) ON DELETE SET NULL,
+    carro_id INTEGER REFERENCES carro(id) ON DELETE SET NULL
+);

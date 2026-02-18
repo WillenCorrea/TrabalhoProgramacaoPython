@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainMenu</class>
+ <widget class="QWidget" name="MainMenu">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>800</width><height>600</height></rect>
+  </property>
+
+  <layout class="QHBoxLayout" name="horizontalLayout">
+
+   <!-- IMAGEM CORRIGIDA -->
+   <item>
+    <widget class="QLabel" name="img_principal">
+     <property name="pixmap">
+      <pixmap>../Imagens/Logo.png</pixmap>
+     </property>
+     <property name="scaledContents">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+
+   <!-- PAINEL LATERAL -->
+   <item>
+    <layout class="QVBoxLayout" name="menu_layout">
+
+        <!-- Spacer superior -->
+        <item>
+            <spacer name="verticalSpacerTop">
+                <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                    <size><width>20</width><height>40</height></size>
+                </property>
+            </spacer>
+        </item>
+
+        <item>
+            <widget class="QLabel" name="label_titulo">
+                <property name="text">
+                    <string>Gerenciamento do Sistema</string>
+                </property>
+                <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                </property>
+            </widget>
+        </item>
+
+        <!-- Seus botões -->
+        <item>
+        <widget class="QPushButton" name="btn_clientes">
+        <property name="text"><string>Gerenciar Clientes</string></property>
+        </widget>
+        </item>
+
+        <item>
+        <widget class="QPushButton" name="btn_funcionarios">
+        <property name="text"><string>Gerenciar Funcionários</string></property>
+        </widget>
+        </item>
+
+        <item>
+        <widget class="QPushButton" name="btn_estoque">
+        <property name="text"><string>Gerenciar Estoque</string></property>
+        </widget>
+        </item>
+
+        <item>
+        <widget class="QPushButton" name="btn_vendas">
+        <property name="text"><string>Gerenciar Vendas</string></property>
+        </widget>
+        </item>
+
+        <item>
+        <widget class="QPushButton" name="btn_relatorios">
+        <property name="text"><string>Ver Relatórios</string></property>
+        </widget>
+        </item>
+
+        <!-- Spacer inferior -->
+        <item>
+            <spacer name="verticalSpacerBottom">
+                <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                    <size><width>20</width><height>40</height></size>
+                </property>
+            </spacer>
+        </item>
+
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+</ui>

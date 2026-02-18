@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TelaEstoque</class>
+ <widget class="QWidget" name="TelaEstoque">
+
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>800</width><height>600</height></rect>
+  </property>
+
+  <layout class="QVBoxLayout" name="mainLayout">
+
+   <!-- Formulário do carro -->
+   <item>
+    <layout class="QFormLayout" name="formLayout">
+
+     <item row="0" column="0">
+      <widget class="QLabel" name="label_marca">
+       <property name="text"><string>Marca:</string></property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QLineEdit" name="input_marca"/>
+     </item>
+
+     <item row="1" column="0">
+      <widget class="QLabel" name="label_modelo">
+       <property name="text"><string>Modelo:</string></property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLineEdit" name="input_modelo"/>
+     </item>
+
+     <item row="2" column="0">
+      <widget class="QLabel" name="label_ano">
+       <property name="text"><string>Ano:</string></property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QLineEdit" name="input_ano"/>
+     </item>
+
+     <item row="3" column="0">
+      <widget class="QLabel" name="label_preco">
+       <property name="text"><string>Preço:</string></property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QLineEdit" name="input_preco"/>
+     </item>
+
+     <item row="4" column="0">
+      <widget class="QLabel" name="label_qtd">
+       <property name="text"><string>Quantidade:</string></property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QLineEdit" name="input_qtd"/>
+     </item>
+
+    </layout>
+   </item>
+
+   <!-- Linha dos botões -->
+    <item>
+    <layout class="QHBoxLayout" name="buttonRow">
+
+        <item>
+        <widget class="QPushButton" name="btn_add_carro">
+            <property name="text">
+            <string>Adicionar Carro</string>
+            </property>
+        </widget>
+        </item>
+
+        <item>
+        <widget class="QPushButton" name="btn_delete_carro">
+            <property name="text">
+            <string>Deletar Carro</string>
+            </property>
+        </widget>
+        </item>
+
+    </layout>
+    </item>
+
+
+   <!-- Lista de estoque -->
+   <item>
+    <widget class="QListWidget" name="lista_estoque"/>
+   </item>
+
+  </layout>
+
+ </widget>
+</ui>
